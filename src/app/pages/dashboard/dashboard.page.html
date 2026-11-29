@@ -1,0 +1,114 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>CyberGuard</ion-title>
+    <ion-buttons slot="end">
+      <ion-chip [color]="warningCount() > 0 ? 'warning' : 'success'">
+        <ion-icon name="shield-checkmark"></ion-icon>
+        <ion-label>Індекс: {{ securityScore() }}/100</ion-label>
+      </ion-chip>
+      <ion-button fill="clear" routerLink="/student-card" aria-label="Візитівка студента">
+        <ion-icon name="person-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Картка інтегрального показника кіберзахищеності -->
+  <ion-card class="score-summary-card">
+    <ion-card-content>
+      <ion-grid>
+        <ion-row class="ion-align-items-center">
+          <ion-col size="8">
+            <p class="cg-caption summary-overline">ПРОФІЛЬ БЕЗПЕКИ • ДРАГАН Н. Є. (КБ-25-2)</p>
+            <h2 class="cg-h2 summary-title">
+              {{ warningCount() === 0 ? 'Повний захист (100%)' : 'Високий рівень захисту' }}
+            </h2>
+            <p class="cg-body summary-desc">
+              Виконано {{ completedCount() }} з {{ tasks().length }} перевірок кібергігієни.
+              Активних попереджень: {{ warningCount() }}.
+            </p>
+          </ion-col>
+          <ion-col size="4" class="ion-text-center">
+            <div class="score-circle">{{ securityScore() }}%</div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Фільтр стану перевірок (дозволяє перевірити empty state) -->
+  <div class="filter-row">
+    <ion-chip
+      [outline]="filter() !== 'all'"
+      color="primary"
+      (click)="setFilter('all')">
+      <ion-label>Усі ({{ tasks().length }})</ion-label>
+    </ion-chip>
+    <ion-chip
+      [outline]="filter() !== 'pending'"
+      color="warning"
+      (click)="setFilter('pending')">
+      <ion-label>Потребують уваги ({{ warningCount() }})</ion-label>
+    </ion-chip>
+    <ion-chip
+      [outline]="filter() !== 'done'"
+      color="success"
+      (click)="setFilter('done')">
+      <ion-label>Виконані ({{ completedCount() }})</ion-label>
+    </ion-chip>
+  </div>
+
+  <!-- Секція щоденних задач кібергігієни -->
+  <div class="section-header">
+    <h3 class="cg-h3">Щоденний чек-лист кібергігієни</h3>
+    <ion-note>Варіант №9 (Mock)</ion-note>
+  </div>
+
+  @if (filteredTasks().length > 0) {
+    <ion-list lines="none" class="task-list">
+      @for (item of filteredTasks(); track item.id) {
+        <ion-card class="task-card">
+          <ion-item lines="none" button [detail]="false" [routerLink]="['/audit-details', item.id]">
+            <ion-icon [name]="item.icon" slot="start" [color]="item.badgeColor"></ion-icon>
+            <ion-label>
+              <h3 class="cg-h3">{{ item.title }}</h3>
+              <p class="cg-body text-secondary">{{ item.subtitle }}</p>
+            </ion-label>
+            <ion-badge [color]="item.badgeColor" slot="end">{{ item.statusText }}</ion-badge>
+            <ion-checkbox
+              slot="end"
+              [checked]="item.completed"
+              (click)="onToggleTask($event, item.id)"
+              aria-label="Позначити задачу виконаною">
+            </ion-checkbox>
+          </ion-item>
+        </ion-card>
+      }
+    </ion-list>
+  } @else {
+    <ion-card class="empty-state-card">
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="shield-checkmark" color="success" class="empty-icon"></ion-icon>
+        <h3 class="cg-h3 ion-margin-top">Активних загроз немає</h3>
+        <p class="cg-body text-secondary ion-margin-top">
+          Усі інциденти безпеки у вибраному фільтрі закрито.
+        </p>
+        <ion-button fill="outline" color="primary" class="ion-margin-top" (click)="setFilter('all')">
+          Показати всі перевірки
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <div class="bottom-actions">
+    <ion-button fill="outline" color="secondary" size="small" (click)="resetDemo()">
+      <ion-icon name="refresh-outline" slot="start"></ion-icon>
+      Скинути тестові дані
+    </ion-button>
+    <ion-button fill="clear" color="medium" size="small" routerLink="/login">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Вийти
+    </ion-button>
+  </div>
+</ion-content>

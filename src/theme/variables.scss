@@ -1,0 +1,85 @@
+// src/theme/variables.scss — Токени дизайн-системи CyberGuard Tracker (DESIGN.md)
+:root {
+  --ion-color-primary: #2563eb;
+  --ion-color-primary-rgb: 37, 99, 235;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1d4ed8;
+  --ion-color-primary-tint: #3b82f6;
+
+  --ion-color-secondary: #0ea5e9;
+  --ion-color-secondary-rgb: 14, 165, 233;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #0284c7;
+  --ion-color-secondary-tint: #38bdf8;
+
+  --ion-color-success: #10b981;
+  --ion-color-success-rgb: 16, 185, 129;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #059669;
+  --ion-color-success-tint: #34d399;
+
+  --ion-color-warning: #f59e0b;
+  --ion-color-warning-rgb: 245, 158, 11;
+  --ion-color-warning-contrast: #0f172a;
+  --ion-color-warning-contrast-rgb: 15, 23, 42;
+  --ion-color-warning-shade: #d97706;
+  --ion-color-warning-tint: #fbbf24;
+
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #dc2626;
+  --ion-color-danger-tint: #f87171;
+
+  --ion-background-color: #f8fafc;
+  --ion-text-color: #0f172a;
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-color: #0f172a;
+  --ion-card-background: #ffffff;
+  --ion-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+
+  // Кастомні токени з DESIGN.md (8px Grid System)
+  --cg-surface-card: #ffffff;
+  --cg-text-secondary: #475569;
+  --cg-border-subtle: #e2e8f0;
+  --cg-shadow-card: 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  --cg-space-xs: 4px;
+  --cg-space-sm: 8px;
+  --cg-space-md: 16px;
+  --cg-space-lg: 24px;
+  --cg-space-xl: 32px;
+
+  --cg-radius-sm: 8px;
+  --cg-radius-md: 12px;
+  --cg-radius-lg: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-primary: #3b82f6;
+    --ion-color-primary-rgb: 59, 130, 246;
+    --ion-color-secondary: #38bdf8;
+    --ion-color-secondary-rgb: 56, 189, 248;
+    --ion-color-success: #34d399;
+    --ion-color-success-rgb: 52, 211, 153;
+    --ion-color-warning: #fbbf24;
+    --ion-color-warning-rgb: 251, 191, 36;
+    --ion-color-danger: #f87171;
+    --ion-color-danger-rgb: 248, 113, 113;
+
+    --ion-background-color: #0f172a;
+    --ion-text-color: #f8fafc;
+    --ion-toolbar-background: #1e293b;
+    --ion-toolbar-color: #f8fafc;
+    --ion-card-background: #1e293b;
+    --cg-surface-card: #1e293b;
+    --cg-text-secondary: #94a3b8;
+    --cg-border-subtle: #334155;
+    --cg-shadow-card: 0 4px 14px rgba(2, 6, 23, 0.35);
+  }
+}

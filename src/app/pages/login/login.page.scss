@@ -1,0 +1,58 @@
+.auth-container {
+  max-width: 420px;
+  margin: var(--cg-space-lg) auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cg-space-sm);
+}
+
+.brand-badge {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--cg-space-sm);
+  border-radius: var(--cg-radius-lg);
+  background: rgba(var(--ion-color-primary-rgb), 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 32px;
+  }
+}
+
+.auth-subtitle {
+  margin-bottom: var(--cg-space-sm);
+}
+
+.auth-card {
+  margin: var(--cg-space-sm) 0;
+}
+
+.cg-input-item {
+  --background: var(--ion-background-color);
+  --border-radius: var(--cg-radius-md);
+  border: 1px solid var(--cg-border-subtle);
+  border-radius: var(--cg-radius-md);
+  min-height: 52px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: var(--ion-color-primary);
+    box-shadow: 0 0 0 3px rgba(var(--ion-color-primary-rgb), 0.15);
+  }
+}
+
+.cg-input-error {
+  border-color: var(--ion-color-danger);
+  box-shadow: 0 0 0 3px rgba(var(--ion-color-danger-rgb), 0.14);
+}
+
+.error-banner {
+  --background: rgba(var(--ion-color-danger-rgb), 0.08);
+  --min-height: 44px;
+  --padding-top: var(--cg-space-xs);
+  --padding-bottom: var(--cg-space-xs);
+  border-radius: var(--cg-radius-sm);
+  border: 1px solid var(--ion-color-danger);
+}

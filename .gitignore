@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules/
+dist/
+www/
+.angular/
+.ionic/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log

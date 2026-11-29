@@ -1,0 +1,22 @@
+.profile-hero-card {
+  margin-top: 0;
+}
+
+.avatar-ring {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--cg-space-sm);
+  border-radius: 50%;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cg-subtitle {
+  margin: var(--cg-space-xs) 0 var(--cg-space-sm);
+  font-size: 14px;
+}

@@ -1,0 +1,85 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Деталі аудиту вузла</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (task(); as current) {
+    <ion-card>
+      <ion-card-header>
+        <ion-badge [color]="current.badgeColor" class="risk-badge">
+          {{ current.riskLabel }}
+        </ion-badge>
+        <ion-card-title class="cg-h2 ion-margin-top">
+          {{ current.title }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="cg-body text-secondary">
+          {{ current.description }}
+        </p>
+
+        <ion-list lines="full" class="ion-margin-top details-list">
+          <ion-item>
+            <ion-label class="ion-text-wrap">
+              <p class="cg-caption text-secondary">Ідентифікатор перевірки</p>
+              <h3 class="cg-body mono-note ion-margin-top">{{ current.keyIdentifier }}</h3>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label class="ion-text-wrap">
+              <p class="cg-caption text-secondary">Політика шифрування</p>
+              <h3 class="cg-body policy-value ion-margin-top">{{ current.policyLabel }}</h3>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>Автоматичне нагадування</ion-label>
+            <ion-toggle
+              slot="end"
+              color="primary"
+              [checked]="current.reminderEnabled"
+              (ionChange)="onReminderToggle($event)">
+            </ion-toggle>
+          </ion-item>
+        </ion-list>
+
+        <ion-button
+          expand="block"
+          [color]="current.completed ? 'success' : 'primary'"
+          [disabled]="current.completed"
+          class="ion-margin-top"
+          (click)="confirmResolution()">
+          <ion-icon name="checkmark-done-outline" slot="start"></ion-icon>
+          {{ current.completed ? 'Інцидент закрито (SAFE)' : 'Підтвердити ротацію ключа та закрити інцидент' }}
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="secondary"
+          class="ion-margin-top"
+          routerLink="/dashboard">
+          Повернутися до дашборду
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  } @else {
+    <ion-card>
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="alert-circle-outline" color="warning" class="missing-icon"></ion-icon>
+        <h2 class="cg-h2 ion-margin-top">Запис аудиту не знайдено</h2>
+        <p class="cg-body text-secondary ion-margin-top">
+          Перевірте ідентифікатор або поверніться до списку перевірок.
+        </p>
+        <ion-button expand="block" color="primary" class="ion-margin-top" routerLink="/dashboard">
+          На дашборд
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  }
+</ion-content>

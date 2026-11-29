@@ -1,0 +1,23 @@
+.risk-badge {
+  align-self: flex-start;
+  padding: var(--cg-space-xs) var(--cg-space-sm);
+  border-radius: var(--cg-radius-sm);
+}
+
+.details-list {
+  background: transparent;
+}
+
+.mono-note {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 13px;
+}
+
+.policy-value {
+  color: var(--ion-color-primary);
+  font-weight: 500;
+}
+
+.missing-icon {
+  font-size: 40px;
+}

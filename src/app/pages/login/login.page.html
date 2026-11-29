@@ -1,0 +1,95 @@
+<ion-content [fullscreen]="true" class="ion-padding login-content">
+  <div class="auth-container">
+    <div class="brand-badge">
+      <ion-icon name="shield-half-outline" color="primary"></ion-icon>
+    </div>
+    <h1 class="cg-h1 ion-text-center">CyberGuard Tracker</h1>
+    <p class="cg-body ion-text-center text-secondary auth-subtitle">
+      Персональний моніторинг кібергігієни та захищеності облікових записів
+    </p>
+
+    <ion-card class="auth-card">
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item class="cg-input-item">
+            <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+            <ion-input
+              label="Корпоративний Email"
+              labelPlacement="stacked"
+              type="email"
+              placeholder="kb252_dnye@student.ztu.edu.ua"
+              [value]="email()"
+              (ionInput)="onEmailInput($event)">
+            </ion-input>
+          </ion-item>
+
+          <ion-item
+            class="cg-input-item ion-margin-top"
+            [class.cg-input-error]="hasPasswordError()">
+            <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+            <ion-input
+              label="Майстер-пароль"
+              labelPlacement="stacked"
+              type="password"
+              placeholder="Мінімум 6 символів"
+              [value]="masterPassword()"
+              (ionInput)="onPasswordInput($event)">
+            </ion-input>
+          </ion-item>
+
+          <ion-item
+            class="cg-input-item ion-margin-top"
+            [class.cg-input-error]="hasTotpError()">
+            <ion-icon name="keypad-outline" slot="start" color="secondary"></ion-icon>
+            <ion-input
+              label="Код двофакторної автентифікації (TOTP 2FA)"
+              labelPlacement="stacked"
+              type="tel"
+              maxlength="6"
+              placeholder="482910"
+              [value]="totpCode()"
+              (ionInput)="onTotpInput($event)">
+            </ion-input>
+          </ion-item>
+        </ion-list>
+
+          @if (errorMessage()) {
+            <ion-item lines="none" class="error-banner ion-margin-top">
+              <ion-icon name="alert-circle-outline" slot="start" color="danger"></ion-icon>
+              <ion-label color="danger" class="ion-text-wrap cg-caption">{{ errorMessage() }}</ion-label>
+            </ion-item>
+          }
+
+        <ion-button
+          expand="block"
+          color="primary"
+          class="ion-margin-top"
+          (click)="submitLogin()">
+          <ion-icon name="log-in-outline" slot="start"></ion-icon>
+          Увійти в захищену сесію
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="secondary"
+          class="ion-margin-top"
+          (click)="triggerBiometricDemo()">
+          <ion-icon name="finger-print-outline" slot="start"></ion-icon>
+          Біометричний вхід (Passkey / TouchID)
+        </ion-button>
+
+        <div class="ion-text-center ion-margin-top">
+          <ion-button fill="clear" size="small" routerLink="/student-card">
+            <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+            Цифрова візитівка студента (ЛР №1)
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <p class="cg-caption ion-text-center text-secondary">
+      Тестовий режим (Mock-автентифікація, без реального API) • Варіант №9
+    </p>
+  </div>
+</ion-content>

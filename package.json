@@ -1,0 +1,35 @@
+{
+  "name": "cyberguard-tracker-app",
+  "version": "1.0.0",
+  "author": "Драган Нікіта Євгенійович (КБ-25-2, Варіант 9)",
+  "description": "Гібридний мобільний застосунок CyberGuard Tracker на базі Ionic 8 + Angular 18 (ЛР №1–4)",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "dependencies": {
+    "@angular/common": "^18.2.0",
+    "@angular/core": "^18.2.0",
+    "@angular/forms": "^18.2.0",
+    "@angular/platform-browser": "^18.2.0",
+    "@angular/platform-browser-dynamic": "^18.2.0",
+    "@angular/router": "^18.2.0",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/status-bar": "^6.0.1",
+    "@ionic/angular": "^8.3.0",
+    "ionicons": "^7.4.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.6.0",
+    "zone.js": "~0.14.10"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^18.2.0",
+    "@angular/cli": "^18.2.0",
+    "@angular/compiler-cli": "^18.2.0",
+    "typescript": "~5.5.2"
+  }
+}
