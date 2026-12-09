@@ -49,7 +49,7 @@
 ---
 
 ## 5. Acceptance Criteria & Automated Verification Checklist
-- [x] **Figma MCP Construction & Token Discipline:** Full 4-page file (`FgM38sqf0Uwl0vYhtySdK0`) verified via `use_figma`: `73` Local Variables, `8` `Inter` Text Styles, `109/109` bound Page 3 texts, `85` Page 3 Component Instances (`AppButton`, `InputField`, `StatusBadge`, `FilterChip`, `ToggleSwitch`, `SecurityCheckCard`, `BottomNavBar`, Lucide Icons), `0` frames missing Auto Layout across all 4 pages, and `25` Prototype navigation reactions.
+- [x] **Figma MCP Construction & Token Discipline:** Full 4-page file (`FgM38sqf0Uwl0vYhtySdK0`) verified via `use_figma`: `73` Local Variables, `8` `Inter` Text Styles, `45` Standalone UI Kit Component objects (`11` icons + `34` interactive/card/navigation objects), `109/109` bound Page 3 texts, `106` Component Instances across `03_High_Fidelity`, `0` frames missing Auto Layout across all 4 pages, and `25` Prototype navigation reactions.
 - [x] **Code Compliance (`audit_app.py`):** `0` hardcoded HEX/RGBA values in `src/app/**/*.{scss,html}`, `0` raw HTML form/button elements, `100%` of used Ionicons registered in `addIcons(...)`.
 - [x] **Typecheck & Production Build:** `npx tsc --noEmit` and `npm run build` exit with code `0`.
 - [x] **Mobile Visual Parity (`393x852`):** Side-by-side comparison collage `docs/screenshots/fig4_figma_vs_browser.png` and 8 individual Chrome screenshots verified with zero `SEVERE` console errors.

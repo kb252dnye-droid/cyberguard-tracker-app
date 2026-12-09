@@ -11,7 +11,7 @@ This document is the single source of truth linking the **CyberGuard Tracker** F
 | Page / Screen | Figma Node ID | App Route / Purpose |
 |---|---|---|
 | `01_Low_Fi_Wireframes` | `0:1` | Low-fidelity wireframes, User Flow banner, transition arrows, screen specs (Lab 2) |
-| `02_UI_Kit_and_Design_System` | `1:283` (`2:2`) | `73` Local Variables (`Primitives`, `Theme_Light`, `Theme_Dark`), `8` Inter Text Styles, `11` Lucide icons, `7` Master Components/Sets |
+| `02_UI_Kit_and_Design_System` | `1:283` (`2:2`) | `73` Local Variables (`Primitives`, `Theme_Light`, `Theme_Dark`), `8` Inter Text Styles, `45` Standalone Components (`11` Lucide icons + `34` UI objects) |
 | `03_High_Fidelity` | `1:284` | Interactive High-Fidelity Prototype (`25` prototype reactions + flow start point) |
 | `HiFi_01_Auth_Login` | `4:162` | `/login` — Corporate email, password validation, TOTP, Passkey demo |
 | `HiFi_02_Dashboard` | `4:209` | `/dashboard` (Light) — Security score hero card, `FilterChip` group, `SecurityCheckCard` list |
