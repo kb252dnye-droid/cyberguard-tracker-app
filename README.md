@@ -3,7 +3,7 @@
 Мобільний клієнт моніторингу кібергігієни та 2FA-автентифікації студента (`КБ-25-2(1)`, Варіант №9, Житомирська політехніка).
 
 - **GitHub:** https://github.com/kb252dnye-droid/cyberguard-tracker-app
-- **Figma Design:** https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc/CyberGuard-Tracker
+- **Figma Design:** https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker
 
 ## Екрани та маршрути
 - `/login` — авторизація 2FA (корпоративний Email, майстер-пароль із валідацією, TOTP, Passkey demo).

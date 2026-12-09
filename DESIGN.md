@@ -1,18 +1,19 @@
 # DESIGN.md — CyberGuard Tracker Design System
 
 ## 1. Figma Design Links & Node Inventory
-- **Figma File:** [CyberGuard-Tracker (`3AUGqyRZyqYYLHRDybE7gc`)](https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc/CyberGuard-Tracker)
+- **Figma File (Student Education Account):** [CyberGuard-Tracker (`FgM38sqf0Uwl0vYhtySdK0`)](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker)
 - **Page 1 — `01_Low_Fi_Wireframes` (`0:1`):**
-  - 5 Auto Layout wireframes with flow transitions & specs: nodes `75:6`, `75:27`, `75:66`, `75:100`, `75:148`.
-- **Page 2 — `02_UI_Kit_and_Design_System` (`2:4`):**
-  - UI Kit container `13:137` including ComponentSets `FilterChip` (`75:298`, `State=Default|Active`) and `ToggleSwitch` (`75:304`, `State=Off|On`), plus `Primitives`, `Theme_Light`, and `Theme_Dark` variable collections.
-- **Page 3 — `03_High_Fidelity_and_References` (`2:5`):**
-  - `HiFi_01_Auth_Login` (`15:5`) → `/login`
-  - `HiFi_02_Dashboard` (`15:6`) → `/dashboard` (Light)
-  - `HiFi_03_Audit_Details` (`15:7`) → `/audit-details/:id`
-  - `HiFi_04_Profile_and_2FA` (`15:8`) → `/student-card` & `/settings-2fa`
-  - `HiFi_05_Dashboard_Dark` (`15:9`) → `/dashboard` (`body.cg-dark-theme`)
-  - *Note:* Manual Figma Web polish for Page 3 `Top_App_Bar` wrapper fills & dedicated `04_UI_References` page extraction is tracked in `docs/first-screens.md` after Starter Figma MCP quota was reached.
+  - 5 Auto Layout wireframes (`LoFi_01_Auth_Login`..`LoFi_05_Settings_2FA`) with User Flow banner, transition arrows, screen specification cards (`Призначення / Функціональність / Переходи`), and Prototype links.
+- **Page 2 — `02_UI_Kit_and_Design_System` (`1:283`):**
+  - Master Showcase (`2:2`) containing live Color Variables (`Primitives`, `Theme_Light`, `Theme_Dark`), 5 `Inter` Text Styles (`typography/heading-1`..`caption`), 11 SVG Lucide Vector Icon Components (`2:72`..`2:132`), and 7 ComponentSets/Components: `AppButton` (`2:160`), `InputField` (`2:177`), `StatusBadge` (`2:187`), `FilterChip` (`2:192`), `ToggleSwitch` (`2:197`), `SecurityCheckCard` (`2:199`), `BottomNavBar` (`2:303`).
+- **Page 3 — `03_High_Fidelity` (`1:284`):**
+  - `HiFi_01_Auth_Login` (`4:162`) → `/login`
+  - `HiFi_02_Dashboard` (`4:209`) → `/dashboard` (Light)
+  - `HiFi_03_Audit_Details` (`4:309`) → `/audit-details/:id`
+  - `HiFi_04_Profile_and_2FA` (`4:382`) → `/student-card` & `/settings-2fa`
+  - `HiFi_05_Dashboard_Dark` (`4:468`) → `/dashboard` (`body.cg-dark-theme`)
+- **Page 4 — `04_UI_References` (`1:285`):**
+  - `UI_Reference_Card_1`..`3` (`3:415`, `3:422`, `3:429`) with uploaded course auth UI references (`3:421`, `3:428`, `3:435`) and `Джерело / Що зацікавило / Що використали / Що зробили інакше` analysis.
 
 ## 2. Color Tokens (`src/theme/variables.scss`)
 All values mirror Figma `Theme_Light` (`:root`) and `Theme_Dark` (`body.cg-dark-theme`):
@@ -40,6 +41,6 @@ All values mirror Figma `Theme_Light` (`:root`) and `Theme_Dark` (`body.cg-dark-
 Defined globally in `src/index.html` + `src/global.scss`: `.cg-h1`, `.cg-h2`, `.cg-h3`, `.cg-body`, `.cg-caption`, `.mono-note`.
 
 ## 5. Key UI Patterns
-- **Mobile Shell:** `.cg-shell` (`max-width: 440px`, centered desktop/mobile container) + shared `app-bottom-nav` (`Головна / Аудит / Профіль / 2FA`).
+- **Mobile Shell:** `.cg-shell` (`max-width: 440px`) + shared `app-bottom-nav` (`Головна / Аудит / Профіль / 2FA`).
 - **Theme Switch Pill:** Toolbar pill on Dashboard (`Dark` / `Light`) + `Темна тема (Dark Mode)` switch on Profile, backed by `CyberAuditService` + `localStorage` (`'cg_theme_mode_v1'`).
-- **Weekly Activity Bar Chart:** 7-day responsive bar column grid (`Пн–Нд`) highlighting current security index with `--ion-color-success`.
+- **Weekly Activity Bar Chart:** 7-day bar grid (`Пн–Нд`) highlighting current security index with `--ion-color-success`.
