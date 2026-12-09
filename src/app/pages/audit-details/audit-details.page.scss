@@ -1,23 +1,62 @@
-.risk-badge {
-  align-self: flex-start;
-  padding: var(--cg-space-xs) var(--cg-space-sm);
+.details-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cg-space-12);
+}
+
+.toolbar-status-badge {
+  margin-right: var(--cg-space-sm);
+  padding: 6px 10px;
+  border-radius: var(--cg-radius-pill);
+}
+
+.alert-card-warning {
+  margin: 0;
+  background: var(--cg-surface-warning);
+  border: 1.5px solid var(--ion-color-warning);
+}
+
+.alert-card-safe {
+  margin: 0;
+  background: var(--cg-surface-success);
+  border: 1.5px solid var(--ion-color-success);
+}
+
+.warning-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--cg-space-sm);
+
+  ion-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+}
+
+.remediation-card,
+.toggle-row-card {
+  margin: 0;
+}
+
+.steps-list,
+.meta-list {
+  background: transparent;
+  padding: 0;
+}
+
+.step-item {
+  --background: var(--ion-background-color);
+  --border-radius: var(--cg-radius-sm);
+  --min-height: 40px;
+  margin-bottom: var(--cg-space-xs);
   border-radius: var(--cg-radius-sm);
 }
 
-.details-list {
-  background: transparent;
-}
-
-.mono-note {
-  font-family: 'JetBrains Mono', 'Consolas', monospace;
-  font-size: 13px;
-}
-
-.policy-value {
-  color: var(--ion-color-primary);
-  font-weight: 500;
+.toggle-row-card ion-item {
+  --background: var(--cg-surface-card);
+  --min-height: 50px;
 }
 
 .missing-icon {
-  font-size: 40px;
+  font-size: 42px;
 }

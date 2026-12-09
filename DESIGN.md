@@ -1,41 +1,45 @@
-# DESIGN.md — Дизайн-система та UI Kit проєкту CyberGuard Tracker
+# DESIGN.md — CyberGuard Tracker Design System
 
-## 1. Посилання на Figma Design File та вибрані фрейми
-- **Головний файл Figma:** https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc
-- **Low-Fidelity Wireframes (ЛР №2):** https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc?node-id=0-1
-- **UI Kit & Design System (ЛР №3):** https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc?node-id=2-4
-- **High-Fidelity екрани (ЛР №3–4 — `Login`, `Dashboard`, `Audit Details`):** https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc?node-id=2-5
+## 1. Figma Design Links & Node Inventory
+- **Figma File:** [CyberGuard-Tracker (`3AUGqyRZyqYYLHRDybE7gc`)](https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc/CyberGuard-Tracker)
+- **Page 1 — `01_Low_Fi_Wireframes` (`0:1`):**
+  - 5 Auto Layout wireframes with flow transitions & specs: nodes `75:6`, `75:27`, `75:66`, `75:100`, `75:148`.
+- **Page 2 — `02_UI_Kit_and_Design_System` (`2:4`):**
+  - UI Kit container `13:137` including ComponentSets `FilterChip` (`75:298`, `State=Default|Active`) and `ToggleSwitch` (`75:304`, `State=Off|On`), plus `Primitives`, `Theme_Light`, and `Theme_Dark` variable collections.
+- **Page 3 — `03_High_Fidelity_and_References` (`2:5`):**
+  - `HiFi_01_Auth_Login` (`15:5`) → `/login`
+  - `HiFi_02_Dashboard` (`15:6`) → `/dashboard` (Light)
+  - `HiFi_03_Audit_Details` (`15:7`) → `/audit-details/:id`
+  - `HiFi_04_Profile_and_2FA` (`15:8`) → `/student-card` & `/settings-2fa`
+  - `HiFi_05_Dashboard_Dark` (`15:9`) → `/dashboard` (`body.cg-dark-theme`)
+  - *Note:* Manual Figma Web polish for Page 3 `Top_App_Bar` wrapper fills & dedicated `04_UI_References` page extraction is tracked in `docs/first-screens.md` after Starter Figma MCP quota was reached.
 
-## 2. Кольорова палітра (підтверджено у `src/theme/variables.scss`)
+## 2. Color Tokens (`src/theme/variables.scss`)
+All values mirror Figma `Theme_Light` (`:root`) and `Theme_Dark` (`body.cg-dark-theme`):
+- `--ion-color-primary`: `#2563eb` (Dark `#3b82f6`)
+- `--ion-color-secondary`: `#0ea5e9` (Dark `#38bdf8`)
+- `--ion-color-success`: `#10b981` (Dark `#34d399`)
+- `--ion-color-warning`: `#f59e0b` (Dark `#fbbf24`)
+- `--ion-color-danger`: `#ef4444` (Dark `#f87171`)
+- `--ion-background-color`: `#f8fafc` (Dark `#0f172a`)
+- `--cg-surface-card`: `#ffffff` (Dark `#1e293b`)
+- `--cg-surface-muted`: `#eff6ff` (Dark `#1e3a5f`)
+- `--cg-surface-warning`: `#fffbeb` (Dark `#2b2110`)
+- `--cg-surface-error`: `#fef2f2` (Dark `#2f1419`)
+- `--cg-surface-success`: `#ecfdf5` (Dark `#0f2922`)
+- `--cg-text-secondary`: `#475569` (Dark `#94a3b8`)
+- `--cg-text-on-primary`: `#ffffff`
+- `--cg-border-subtle`: `#e2e8f0` (Dark `#334155`)
+- `--cg-shadow-card`, `--cg-focus-ring-primary`, `--cg-focus-ring-danger`
 
-| Роль у системі | CSS Custom Property | Light Theme | Dark Theme (`prefers-color-scheme`) | Призначення |
-| :--- | :--- | :--- | :--- | :--- |
-| Primary Brand | `--ion-color-primary` | `#2563eb` | `#3b82f6` | Основні кнопки (CTA), фокус, градієнт картки індексу |
-| Secondary Accent | `--ion-color-secondary` | `#0ea5e9` | `#38bdf8` | Другорядні кнопки `outline`, іконки |
-| Success | `--ion-color-success` | `#10b981` | `#34d399` | Статус `SAFE`, високий рівень захисту |
-| Warning | `--ion-color-warning` | `#f59e0b` | `#fbbf24` | Попередження (`WARN`, середній ризик CVSS) |
-| Danger | `--ion-color-danger` | `#ef4444` | `#f87171` | Стан помилки форми входу (`error`) |
-| Page Background | `--ion-background-color` | `#f8fafc` | `#0f172a` | Фон сторінок `<ion-content>` |
-| Card Surface | `--cg-surface-card` | `#ffffff` | `#1e293b` | Поверхня `<ion-card>` |
-| Primary Text | `--ion-text-color` | `#0f172a` | `#f8fafc` | Заголовки та основний текст |
-| Secondary Text | `--cg-text-secondary` | `#475569` | `#94a3b8` | Допоміжні підписи та описи |
-| Subtle Border | `--cg-border-subtle` | `#e2e8f0` | `#334155` | Контури карток і полів вводу |
+## 3. Spacing & Radii
+- **Spacing (`4px`/`8px` grid):** `--cg-space-xs: 4px`, `--cg-space-sm: 8px`, `--cg-space-12: 12px`, `--cg-space-md: 16px`, `--cg-space-lg: 24px`, `--cg-space-xl: 32px`.
+- **Radii:** `--cg-radius-sm: 8px`, `--cg-radius-md: 12px`, `--cg-radius-lg: 16px`, `--cg-radius-pill: 999px`.
 
-## 3. Типографіка (перевірено у `src/global.scss`)
-- **Основний стек шрифтів:** `Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif` (`--ion-font-family`).
-- **Моноширинний шрифт для ідентифікаторів:** `JetBrains Mono, Consolas, monospace` (клас `.mono-note`).
-- `.cg-h1`: `24px / 32px`, `font-weight: 700`
-- `.cg-h2`: `20px / 28px`, `font-weight: 600`
-- `.cg-h3`: `16px / 24px`, `font-weight: 600`
-- `.cg-body`: `14px / 20px`, `font-weight: 400`
-- `.cg-caption`: `12px / 16px`, `font-weight: 500`
+## 4. Typography (`Inter`)
+Defined globally in `src/index.html` + `src/global.scss`: `.cg-h1`, `.cg-h2`, `.cg-h3`, `.cg-body`, `.cg-caption`, `.mono-note`.
 
-## 4. Модульна сітка (8px) та радіуси
-- Відступи у `src/theme/variables.scss`: `--cg-space-xs: 4px`, `--cg-space-sm: 8px`, `--cg-space-md: 16px`, `--cg-space-lg: 24px`, `--cg-space-xl: 32px`.
-- Радіуси заокруглення: `--cg-radius-sm: 8px`, `--cg-radius-md: 12px`, `--cg-radius-lg: 16px`.
-
-## 5. Компоненти та стани у коді
-- **`ion-button`:** мінімальна висота `48px`, `border-radius: var(--cg-radius-md)`. Підтримані стани: `Default`, `Disabled` (на кнопці закритого інциденту на `AuditDetailsPage`).
-- **Контейнер поля `.cg-input-item`:** мінімальна висота `52px`. Стани: `Default` (`--cg-border-subtle`), `Focused` (`--ion-color-primary`), `Error` (`.cg-input-error` з `--ion-color-danger`).
-- **Картки перевірок `.task-card`:** відображають статус-бейдж `WARN` / `SAFE`, чекбокс виконання та перехід на `/audit-details/:id`.
-- **Порожній стан (`.empty-state-card`):** відображається на `DashboardPage`, коли фільтр «Потребують уваги» не містить жодного відкритого інциденту.
+## 5. Key UI Patterns
+- **Mobile Shell:** `.cg-shell` (`max-width: 440px`, centered desktop/mobile container) + shared `app-bottom-nav` (`Головна / Аудит / Профіль / 2FA`).
+- **Theme Switch Pill:** Toolbar pill on Dashboard (`Dark` / `Light`) + `Темна тема (Dark Mode)` switch on Profile, backed by `CyberAuditService` + `localStorage` (`'cg_theme_mode_v1'`).
+- **Weekly Activity Bar Chart:** 7-day responsive bar column grid (`Пн–Нд`) highlighting current security index with `--ion-color-success`.

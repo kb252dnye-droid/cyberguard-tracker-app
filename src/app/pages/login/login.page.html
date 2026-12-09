@@ -1,18 +1,18 @@
 <ion-content [fullscreen]="true" class="ion-padding login-content">
-  <div class="auth-container">
+  <div class="auth-container cg-shell">
     <div class="brand-badge">
-      <ion-icon name="shield-half-outline" color="primary"></ion-icon>
+      <ion-icon name="shield-outline"></ion-icon>
     </div>
     <h1 class="cg-h1 ion-text-center">CyberGuard Tracker</h1>
     <p class="cg-body ion-text-center text-secondary auth-subtitle">
-      Персональний моніторинг кібергігієни та захищеності облікових записів
+      Вхід студента КБ-25-2 • Варіант №9
     </p>
 
     <ion-card class="auth-card">
       <ion-card-content>
-        <ion-list lines="none">
+        <ion-list lines="none" class="auth-inputs-list">
           <ion-item class="cg-input-item">
-            <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+            <ion-icon name="mail-outline" slot="start" color="medium"></ion-icon>
             <ion-input
               label="Корпоративний Email"
               labelPlacement="stacked"
@@ -24,9 +24,9 @@
           </ion-item>
 
           <ion-item
-            class="cg-input-item ion-margin-top"
+            class="cg-input-item"
             [class.cg-input-error]="hasPasswordError()">
-            <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+            <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
             <ion-input
               label="Майстер-пароль"
               labelPlacement="stacked"
@@ -38,11 +38,11 @@
           </ion-item>
 
           <ion-item
-            class="cg-input-item ion-margin-top"
+            class="cg-input-item cg-input-focused"
             [class.cg-input-error]="hasTotpError()">
-            <ion-icon name="keypad-outline" slot="start" color="secondary"></ion-icon>
+            <ion-icon name="key-outline" slot="start" color="primary"></ion-icon>
             <ion-input
-              label="Код двофакторної автентифікації (TOTP 2FA)"
+              label="Одноразовий код (2FA TOTP)"
               labelPlacement="stacked"
               type="tel"
               maxlength="6"
@@ -53,43 +53,46 @@
           </ion-item>
         </ion-list>
 
-          @if (errorMessage()) {
-            <ion-item lines="none" class="error-banner ion-margin-top">
-              <ion-icon name="alert-circle-outline" slot="start" color="danger"></ion-icon>
-              <ion-label color="danger" class="ion-text-wrap cg-caption">{{ errorMessage() }}</ion-label>
-            </ion-item>
-          }
+        @if (errorMessage()) {
+          <ion-item lines="none" class="error-banner ion-margin-top">
+            <ion-icon name="alert-circle-outline" slot="start" color="danger"></ion-icon>
+            <ion-label color="danger" class="ion-text-wrap cg-caption">{{ errorMessage() }}</ion-label>
+          </ion-item>
+        }
 
-        <ion-button
-          expand="block"
-          color="primary"
-          class="ion-margin-top"
-          (click)="submitLogin()">
-          <ion-icon name="log-in-outline" slot="start"></ion-icon>
-          Увійти в захищену сесію
-        </ion-button>
-
-        <ion-button
-          expand="block"
-          fill="outline"
-          color="secondary"
-          class="ion-margin-top"
-          (click)="triggerBiometricDemo()">
-          <ion-icon name="finger-print-outline" slot="start"></ion-icon>
-          Біометричний вхід (Passkey / TouchID)
-        </ion-button>
-
-        <div class="ion-text-center ion-margin-top">
-          <ion-button fill="clear" size="small" routerLink="/student-card">
-            <ion-icon name="person-circle-outline" slot="start"></ion-icon>
-            Цифрова візитівка студента (ЛР №1)
+        <div class="auth-actions">
+          <ion-button
+            expand="block"
+            color="primary"
+            (click)="submitLogin()">
+            <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
+            Увійти в захищену сесію
           </ion-button>
+
+          <ion-button
+            expand="block"
+            fill="outline"
+            color="primary"
+            (click)="triggerBiometricDemo()">
+            <ion-icon name="finger-print-outline" slot="start"></ion-icon>
+            Увійти через Passkey / FIDO2
+          </ion-button>
+
+          <div class="ion-text-center">
+            <ion-button fill="clear" size="small" routerLink="/student-card">
+              <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+              Цифрова візитівка студента (ЛР №1)
+            </ion-button>
+          </div>
         </div>
       </ion-card-content>
     </ion-card>
 
-    <p class="cg-caption ion-text-center text-secondary">
-      Тестовий режим (Mock-автентифікація, без реального API) • Варіант №9
-    </p>
+    <div class="footer-security-notice">
+      <ion-icon name="lock-closed-outline" color="success"></ion-icon>
+      <span class="cg-caption text-secondary">
+        TLS 1.3 + FIDO2 апаратний захист (Mock-режим)
+      </span>
+    </div>
   </div>
 </ion-content>

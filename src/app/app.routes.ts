@@ -19,12 +19,25 @@ export const routes: Routes = [
   {
     path: 'audit-details/:id',
     loadComponent: () =>
-      import('./pages/audit-details/audit-details.page').then((m) => m.AuditDetailsPage),
+      import('./pages/audit-details/audit-details.page').then(
+        (m) => m.AuditDetailsPage
+      ),
   },
   {
     path: 'student-card',
+    data: { activeTab: 'profile' },
     loadComponent: () =>
-      import('./pages/student-card/student-card.page').then((m) => m.StudentCardPage),
+      import('./pages/student-card/student-card.page').then(
+        (m) => m.StudentCardPage
+      ),
+  },
+  {
+    path: 'settings-2fa',
+    data: { activeTab: '2fa' },
+    loadComponent: () =>
+      import('./pages/student-card/student-card.page').then(
+        (m) => m.StudentCardPage
+      ),
   },
   {
     path: '**',

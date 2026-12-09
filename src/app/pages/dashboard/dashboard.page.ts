@@ -6,23 +6,18 @@ import {
   IonToolbar,
   IonTitle,
   IonButtons,
-  IonChip,
   IonIcon,
   IonLabel,
   IonContent,
   IonCard,
   IonCardContent,
-  IonGrid,
-  IonRow,
-  IonCol,
-  IonNote,
   IonList,
   IonItem,
   IonBadge,
-  IonCheckbox,
   IonButton,
 } from '@ionic/angular/standalone';
 import { CyberAuditService } from '../../services/cyber-audit.service';
+import { BottomNavComponent } from '../../shared/bottom-nav/bottom-nav.component';
 
 export type TaskFilter = 'all' | 'pending' | 'done';
 
@@ -38,21 +33,16 @@ export type TaskFilter = 'all' | 'pending' | 'done';
     IonToolbar,
     IonTitle,
     IonButtons,
-    IonChip,
     IonIcon,
     IonLabel,
     IonContent,
     IonCard,
     IonCardContent,
-    IonGrid,
-    IonRow,
-    IonCol,
-    IonNote,
     IonList,
     IonItem,
     IonBadge,
-    IonCheckbox,
     IonButton,
+    BottomNavComponent,
   ],
 })
 export class DashboardPage {
@@ -60,6 +50,7 @@ export class DashboardPage {
 
   readonly filter = signal<TaskFilter>('all');
   readonly tasks = this.auditService.tasks;
+  readonly isDarkTheme = this.auditService.isDarkTheme;
   readonly completedCount = this.auditService.completedCount;
   readonly warningCount = this.auditService.warningCount;
   readonly securityScore = this.auditService.securityScore;
@@ -76,8 +67,13 @@ export class DashboardPage {
     this.filter.set(mode);
   }
 
+  toggleTheme(): void {
+    this.auditService.toggleTheme();
+  }
+
   onToggleTask(event: Event, id: string): void {
     event.stopPropagation();
+    event.preventDefault();
     this.auditService.toggleTaskCompletion(id);
   }
 

@@ -1,0 +1,13 @@
+.cg-bottom-tabs {
+  --background: var(--cg-surface-card);
+  --color: var(--cg-text-secondary);
+  --color-selected: var(--ion-color-primary);
+  border-top: 1px solid var(--cg-border-subtle);
+  height: 64px;
+}
+
+ion-tab-button.tab-selected {
+  color: var(--ion-color-primary);
+  background: var(--cg-surface-muted);
+  font-weight: 600;
+}

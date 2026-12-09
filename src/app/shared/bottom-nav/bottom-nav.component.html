@@ -1,0 +1,35 @@
+<ion-footer class="ion-no-border">
+  <ion-tab-bar class="cg-bottom-tabs">
+    <ion-tab-button
+      tab="home"
+      routerLink="/dashboard"
+      [class.tab-selected]="activeTab() === 'home'">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Головна</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button
+      tab="audit"
+      [routerLink]="['/audit-details', 'ssh-rotation']"
+      [class.tab-selected]="activeTab() === 'audit'">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <ion-label>Аудит</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button
+      tab="profile"
+      routerLink="/student-card"
+      [class.tab-selected]="activeTab() === 'profile'">
+      <ion-icon name="person-circle-outline"></ion-icon>
+      <ion-label>Профіль</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button
+      tab="2fa"
+      routerLink="/settings-2fa"
+      [class.tab-selected]="activeTab() === '2fa'">
+      <ion-icon name="key-outline"></ion-icon>
+      <ion-label>2FA</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

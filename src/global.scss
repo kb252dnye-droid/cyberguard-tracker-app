@@ -13,6 +13,13 @@ body {
   font-family: var(--ion-font-family);
   background: var(--ion-background-color);
   color: var(--ion-text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cg-shell {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
 }
 
 .cg-h1 {
@@ -58,8 +65,24 @@ body {
   color: var(--cg-text-secondary);
 }
 
+.mono-note {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+}
+
+ion-toolbar.cg-app-toolbar {
+  --background: var(--ion-toolbar-background);
+  --color: var(--ion-toolbar-color);
+  --min-height: 58px;
+}
+
+ion-content {
+  --background: var(--ion-background-color);
+  --color: var(--ion-text-color);
+}
+
 ion-card {
   background: var(--cg-surface-card);
+  color: var(--ion-text-color);
   border-radius: var(--cg-radius-lg);
   box-shadow: var(--cg-shadow-card);
   border: 1px solid var(--cg-border-subtle);
@@ -70,4 +93,5 @@ ion-button {
   --border-radius: var(--cg-radius-md);
   font-weight: 600;
   text-transform: none;
+  letter-spacing: 0;
 }

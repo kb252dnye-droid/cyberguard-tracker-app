@@ -1,36 +1,27 @@
-# CyberGuard Tracker (`cyberguard-tracker-app`)
+# CyberGuard Tracker — Ionic 8 / Angular 18 Mobile App
 
-Наскрізний проєкт з дисципліни **«Розробка мобільних застосунків»** (Державний університет «Житомирська політехніка»).
-Виконав: **Драган Нікіта Євгенійович**, група **КБ-25-2(1)**, підгрупа 1, варіант №9.
+Мобільний клієнт моніторингу кібергігієни та 2FA-автентифікації студента (`КБ-25-2(1)`, Варіант №9, Житомирська політехніка).
 
-## Стек та архітектура
-- **Фреймворк:** Ionic Framework 8 (`@ionic/angular` 8.3) + Angular 18 (Standalone Components)
-- **Мова:** TypeScript 5.5 (`strict: true`)
-- **Стилізація:** SCSS + CSS Custom Properties (`src/theme/variables.scss`, `src/global.scss`)
-- **Стан:** локальний реактивний сервіс на Angular Signals (`src/app/services/cyber-audit.service.ts`) без зовнішнього бекенду (test/mock дані)
+- **GitHub:** https://github.com/kb252dnye-droid/cyberguard-tracker-app
+- **Figma Design:** https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc/CyberGuard-Tracker
 
-## Структура сторінок (ЛР №1–4 в одному проєкті)
-- `/login` (`src/app/pages/login/login.page.ts`) — авторизація з валідацією полів та TOTP 2FA (ЛР №4, екран 1)
-- `/dashboard` (`src/app/pages/dashboard/dashboard.page.ts`) — інтегральний індекс захисту, фільтри стану (включно з empty state) та чек-лист кібергігієни (ЛР №4, екран 2)
-- `/audit-details/:id` (`src/app/pages/audit-details/audit-details.page.ts`) — деталі інциденту, перемикач нагадування та закриття інциденту з перерахунком індексу (ЛР №4, екран 3)
-- `/student-card` (`src/app/pages/student-card/student-card.page.ts`) — цифрова візитівка студента (ЛР №1)
+## Екрани та маршрути
+- `/login` — авторизація 2FA (корпоративний Email, майстер-пароль із валідацією, TOTP, Passkey demo).
+- `/dashboard` — індекс кіберзахищеності (`94/100` → `100/100`), перемикач Light/Dark теми (`Theme_Switch_Pill`), фільтр-чипи з Empty State, 4 `// MOCK DATA` перевірки.
+- `/audit-details/:id` — деталі аудиту CVSS 5.4, чекліст із 4 кроків усунення, перемикач нагадувань та підтвердження ротації ключів.
+- `/student-card` та `/settings-2fa` — картка профілю студента, QR-ідентифікатор, налаштування 2FA, перемикач темної теми та тижневий графік (`Пн–Нд`).
 
-## Контекст для AI-агента та дизайн-макети
-- [AGENTS.md](./AGENTS.md) — правила роботи агента, структура проєкту та команди перевірки
-- [DESIGN.md](./DESIGN.md) — дизайн-токени, типографіка, сітка `8px` та посилання на Figma
-- [docs/first-screens.md](./docs/first-screens.md) — постановка першого сценарію (ЛР №4), межі, критерії приймання та відповідність фреймам
-- [.agents/skills/figma-to-ionic-screen/SKILL.md](./.agents/skills/figma-to-ionic-screen/SKILL.md) — повторювана навичка верстки екранів Ionic
-- **Figma Design File:** https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc
-
-## Запуск і перевірка проєкту
+## Встановлення та запуск
 ```bash
 npm install
+npx tsc --noEmit
 npm run build
 npm start
 ```
-У режимі розробки застосунок відкривається на `http://localhost:4200/` (або `ionic serve --port 8100`).
 
-### Тестові дані для перевірки сценарію входу (`/login`)
-- **Email:** `kb252_dnye@student.ztu.edu.ua`
-- **Майстер-пароль:** будь-який від 6 символів (попередньо підставлено `kb252_pass9`)
-- **Код 2FA (TOTP):** 6 цифр (попередньо підставлено `482910`; за меншої кількості цифр або короткого пароля відображається стан помилки `error`)
+## Документація та скіли проєкту
+- [AGENTS.md](./AGENTS.md) — правила архітектури, маршрути та дизайн-обмеження.
+- [DESIGN.md](./DESIGN.md) — Figma-вузли, Light/Dark токени, сітка відступів і типографіка.
+- [docs/first-screens.md](./docs/first-screens.md) — звіт відповідності ЛР №4 і скріншоти у `docs/screenshots/`.
+- [.agents/skills/figma-to-ionic-screen/SKILL.md](./.agents/skills/figma-to-ionic-screen/SKILL.md) — інструкція перенесення макетів у Ionic/Angular.
+- [.agents/skills/ionic-code-review/SKILL.md](./.agents/skills/ionic-code-review/SKILL.md) — чекліст аудиту коду та токенів.

@@ -3,6 +3,7 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
   shieldHalfOutline,
+  shieldOutline,
   shieldCheckmark,
   shieldCheckmarkOutline,
   mailOutline,
@@ -13,12 +14,18 @@ import {
   keyOutline,
   hardwareChipOutline,
   alertCircleOutline,
+  warningOutline,
   checkmarkDoneOutline,
+  checkmarkCircleOutline,
   personCircleOutline,
   schoolOutline,
   qrCodeOutline,
   refreshOutline,
   logOutOutline,
+  homeOutline,
+  moonOutline,
+  sunnyOutline,
+  arrowBackOutline,
 } from 'ionicons/icons';
 
 @Component({
@@ -35,6 +42,7 @@ export class AppComponent {
   constructor() {
     addIcons({
       shieldHalfOutline,
+      shieldOutline,
       shieldCheckmark,
       shieldCheckmarkOutline,
       mailOutline,
@@ -45,12 +53,18 @@ export class AppComponent {
       keyOutline,
       hardwareChipOutline,
       alertCircleOutline,
+      warningOutline,
       checkmarkDoneOutline,
+      checkmarkCircleOutline,
       personCircleOutline,
       schoolOutline,
       qrCodeOutline,
       refreshOutline,
       logOutOutline,
+      homeOutline,
+      moonOutline,
+      sunnyOutline,
+      arrowBackOutline,
     });
   }
 }

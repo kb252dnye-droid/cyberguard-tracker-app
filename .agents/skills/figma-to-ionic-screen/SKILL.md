@@ -1,38 +1,25 @@
 ---
 name: figma-to-ionic-screen
-description: Конвертує макети екранів із Figma або текстовий опис інтерфейсу у валідні сторінки Ionic 8 + Angular 18 (Standalone Components) із суворим дотриманням токенів DESIGN.md та правил AGENTS.md.
+description: Convert a CyberGuard Figma frame into a token-compliant Ionic 8 + Angular 18 Standalone screen.
 ---
 
-# Навичка: Генерація екранів Ionic + Angular за дизайн-системою (`figma-to-ionic-screen`)
+# Figma to Ionic Screen Workflow
 
-## Коли використовувати цю навичку
-Використовуйте цю навичку щоразу, коли користувач просить:
-- зверстати новий екран мобільного застосунку за макетом Figma або скріншотом;
-- оновити існуючу сторінку відповідно до UI Kit;
-- перетворити wireframe або текстовий опис функції на готовий компонент Ionic + Angular.
+## Step 0 — Verify Figma MCP Availability First
+Before inspecting or pulling nodes via Figma MCP, verify account/quota access.
+If Figma MCP returns a Starter plan quota limit or access error:
+- **Do not** fabricate missing design specs or uninspected Figma screenshots.
+- Fall back explicitly to verified node specs recorded in `DESIGN.md` and `src/theme/variables.scss`, and document the limitation honestly in `docs/first-screens.md`.
 
-## Алгоритм виконання (4 обов'язкові кроки)
+## Step 1 — Reuse Existing Tokens & Shell
+- Keep Angular 18 Standalone Components (`@ionic/angular/standalone`); never migrate stacks.
+- Consume all colors, spacing (`--cg-space-*`), radii (`--cg-radius-*`), and shadows exclusively from `src/theme/variables.scss` (with matching `body.cg-dark-theme` support).
+- Include `<app-bottom-nav>` (`src/app/shared/bottom-nav/bottom-nav.component.ts`) on all authenticated pages (`home`, `audit`, `profile`, `2fa`).
 
-### Крок 1. Аналіз структури макета та декомпозиція Auto Layout
-1. Визначте основні структурні зони екрана:
-   - Верхня панель навігації (`<ion-header>` -> `<ion-toolbar>`).
-   - Основна прокручувана область (`<ion-content class="ion-padding">`).
-   - Нижня панель вкладок або закріплена панель дій (`<ion-footer>` / `<ion-tab-bar>`).
-2. Зіставте фрейми з Figma Auto Layout із відповідними контейнерами Ionic (`<ion-grid>`, `<ion-list>`, `<ion-card>`).
+## Step 2 — Ionic Controls & Ionicons
+- Use Ionic UI primitives (`ion-header`, `ion-toolbar.cg-app-toolbar`, `ion-content`, `ion-card`, `ion-button`, `ion-input`, `ion-checkbox`, `ion-toggle`, `ion-chip`).
+- Register all used `<ion-icon name="...">` names inside `addIcons(...)` in `src/app/app.component.ts`.
 
-### Крок 2. Зіставлення токенів із `DESIGN.md`
-1. Прочитайте файл `DESIGN.md` у корені проєкту.
-2. Замініть усі кольори з макета на відповідні семантичні змінні (`var(--ion-color-primary)`, `var(--cg-surface-card)`, `var(--cg-text-secondary)`).
-3. Перевірте, щоб усі відступи (`padding`, `margin`, `gap`) були кратними базовій одиниці сітки `8px` (`4px`, `8px`, `16px`, `24px`, `32px`).
-
-### Крок 3. Генерація коду сторінки (Standalone Angular Component)
-Створіть три файли у папці `src/app/pages/<screen-name>/`:
-- `<screen-name>.page.ts` — Standalone-компонент з імпортом необхідних модулів `@ionic/angular/standalone` та реактивними сигналами стану (`signal()`).
-- `<screen-name>.page.html` — семантична розмітка на базі `<ion-...>` компонентів без зайвих `<div>`-обгорток.
-- `<screen-name>.page.scss` — стилізація з використанням CSS Custom Properties із `src/theme/variables.scss`.
-
-### Крок 4. Перевірка якості та ергономіки (Self-Check)
-Перед завершенням роботи перевірте:
-- Чи всі інтерактивні елементи (`ion-button`, `ion-item[button]`, `ion-toggle`) мають висоту не менше `48px`?
-- Чи немає у `.scss` або `.html` файлах жорстко прописаних HEX-кольорів замість змінних теми?
-- Чи коректно відображається екран на вузьких мобільних в'юпортах (`360x800` та `393x852`)?
+## Step 3 — States & Verification
+- Implement interactive non-success/empty states (inline validation error on `/login`, filtered `0`-item Empty State on `/dashboard`, and unknown `:id` fallback on `/audit-details/:id`).
+- Verify `npx tsc --noEmit` and `npm run build` succeed cleanly, then visually inspect `393x852` mobile screenshots in both `Theme_Light` and `Theme_Dark`.

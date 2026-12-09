@@ -1,44 +1,35 @@
-# Постановка першого сценарію — CyberGuard Tracker (ЛР №4)
+# First Screens Implementation Report — CyberGuard Tracker (Lab 4)
 
-## 1. Потреба
-Студент або фахівець з кібербезпеки хоче швидко авторизуватися у захищений профіль, переглянути поточний індекс кібергігієни та список перевірок, відкрити конкретне попередження (ротація SSH-ключа GitHub) і підтвердити його закриття з миттєвим оновленням рейтингу безпеки.
+- **Student:** Драган Нікіта Євгенійович (`КБ-25-2(1)`, Варіант №9)
+- **Repository:** https://github.com/kb252dnye-droid/cyberguard-tracker-app
+- **Figma File:** https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc/CyberGuard-Tracker
 
-## 2. Користувацький сценарій (3 взаємопов’язані екрани)
-**Маршрут потоку:** `LoginPage (/login)` → `DashboardPage (/dashboard)` → `AuditDetailsPage (/audit-details/:id)` → повернення на `DashboardPage (/dashboard)`.
+## Implemented Routes & Screen Alignment
+1. **Login / 2FA (`/login`)** ↔ `HiFi_01_Auth_Login` (`15:5`)
+   - Blue shield header badge, corporate email input, master password input (`>= 6 chars` validation with `.cg-input-error` + inline error banner), 6-digit TOTP input, Passkey/FIDO2 demo flow, link to student profile, and TLS 1.3 security notice.
+2. **Security Dashboard Light & Dark (`/dashboard`)** ↔ `HiFi_02_Dashboard` (`15:6`) & `HiFi_05_Dashboard_Dark` (`15:9`)
+   - Blue app toolbar with runtime `Dark / Light` theme pill (`body.cg-dark-theme`, stored in `'cg_theme_mode_v1'`).
+   - Integrity hero score starting at `94 / 100` (`Потрібна дія`), raising dynamically to `100 / 100` (`Захищено`) upon resolving the CVSS 5.4 incident.
+   - `FilterChip` group (`Усі (4)`, `Увага (1/0)`, `Готово (3/4)`) with dedicated `Empty State` (`Активних загроз немає` + `Показати всі перевірки`).
+   - 4 `// MOCK DATA` checks: `2fa-workspace`, `ssh-rotation`, `dac-audit`, `av-status`.
+   - Adaptive action CTA switching from warning state (`Перейти до аудиту CVSS 5.4`) to resolved state (`Переглянути журнал аудиту (SAFE)`).
+3. **Audit Details (`/audit-details/:id`)** ↔ `HiFi_03_Audit_Details` (`15:7`)
+   - Reactive `paramMap` (`toSignal`) binding; warning/safe status banner, 4 interactive remediation step checkboxes, cryptographic metadata (`SHA256`, `Ed25519 + KDF Bcrypt`), automatic reminder `ion-toggle`, `Виконати ротацію ключів` / `Ротацію підтверджено (SAFE)` CTA, and explicit unknown-ID fallback state.
+4. **Student Profile & 2FA (`/student-card`, `/settings-2fa`)** ↔ `HiFi_04_Profile_and_2FA` (`15:8`)
+   - Shared screen using route metadata `activeTab: 'profile' | '2fa'` on `app-bottom-nav`.
+   - Avatar `ДН`, protection badge, toggleable demo ID code (`ZTU-KB252-VAR09`), hardware 2FA status rows, interactive settings toggles (`Автоблокування`, `Сповіщення входу`, `Темна тема`), 7-day weekly bar chart (`Пн–Нд`), and red logout CTA returning to `/login`.
 
-*(Сторінка ЛР №1 `StudentCardPage (/student-card)` збережена в цьому ж застосунку та доступна за окремим переходом із дашборду або екрана входу.)*
+## Figma MCP Access Status (Honest Boundaries)
+- Page 1 (`01_Low_Fi_Wireframes`, node `0:1` screens `75:6`, `75:27`, `75:66`, `75:100`, `75:148`) and Page 2 (`02_UI_Kit_and_Design_System`, `FilterChip` `75:298`, `ToggleSwitch` `75:304`, and dark semantic tokens) were updated live via `use_figma` MCP.
+- Further `use_figma` / `get_screenshot` calls hit the Figma Starter plan MCP tool-call quota (`mcp_rate_limit_paywall`), so Page 3 `Top_App_Bar` wrapper fills and standalone `04_UI_References` page extraction are finalized either manually in Figma Web or after switching Figma MCP to an Education/Pro account.
+- CSS variables and typography classes in `src/theme/variables.scss` and `src/global.scss` follow the inspected Figma Variables JSON export (`64` variables across `Primitives`, `Theme_Light`, `Theme_Dark`) directly without inventing colors.
 
-## 3. Межі першого кроку
-- **У межах роботи:**
-  - форма входу (Email, майстер-пароль, 6-значний TOTP-код) із перевіркою стану помилки (`error`) та кнопкою переходу у захищену сесію;
-  - головний дашборд із карткою інтегрального індексу (`76%–100%`), чипами фільтрації (`Усі`, `Потребують уваги`, `Виконані` зі станом `empty`, коли попереджень немає) і картками перевірок;
-  - перехід на деталі конкретної перевірки за `:id`, перемикач нагадування та кнопка «Підтвердити ротацію ключа та закрити інцидент» із оновленням статусу (`WARN` → `SAFE`) у спільному стані `CyberAuditService`;
-  - повернення назад на дашборд зі збереженням оновленого індексу.
-- **Поза межами роботи:**
-  - реальна серверна автентифікація, збереження в БД або зовнішній REST API;
-  - реальна інтеграція з GitHub SSH API чи BitLocker WMI/OS API;
-  - біометрія через нативний Capacitor Biometric плагін (кнопка Passkey працює як перехід у демо-сесію).
-
-## 4. Джерело даних (Mock)
-Усі записи чек-листа та стан користувача зберігаються локально в пам’яті браузера у сервісі `src/app/services/cyber-audit.service.ts` (`INITIAL_MOCK_TASKS` + Angular `signal()`). Жодні API-ключі чи секрети в код не додаються.
-
-## 5. Перевірні критерії приймання
-1. При вводі пароля коротшого за 6 символів або коду 2FA не з 6 цифр на `/login` перехід на `/dashboard` блокується, з’являється повідомлення про помилку та червона рамка проблемного поля.
-2. Після успішного входу відкривається `/dashboard`, де відображаються 3 тестові перевірки (`ssh-rotation` зі статусом `WARN`, а також `2fa-workspace` і `bitlocker-disk` зі статусом `SAFE`).
-3. Натискання на картку «Ротація SSH-ключів GitHub» відкриває `/audit-details/ssh-rotation` з ідентифікатором `SHA256:9f8b...4c29 (Варіант 9)` і політикою `Ed25519 + KDF Bcrypt (64 rounds)`.
-4. Натискання кнопки «Підтвердити ротацію ключа та закрити інцидент» переводить кнопку в стан `Інцидент закрито (SAFE)`, а після повернення на `/dashboard` задача має статус `SAFE`, лічильник активних попереджень стає `0`, індекс зростає до `100/100`, і при виборі фільтра «Потребують уваги (0)» показується порожній стан (`empty state`).
-
-## 6. Таблиця відповідності «Figma → Код проєкту»
-
-| № | Екран у сценарії | Сторінка Figma / посилання | Дія або перехід | Маршрут / компонент у коді |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | Вхід (Початковий) | `03_High_Fidelity_and_References` (`node-id=2-5`, екран `Login`) — https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc?node-id=2-5 | Валідація форми + перехід на `/dashboard` (або показ стану помилки) | `/login` → `LoginPage` (`src/app/pages/login/login.page.ts`) |
-| 2 | Дашборд (Основний) | `03_High_Fidelity_and_References` (`node-id=2-5`, екран `Dashboard`) — https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc?node-id=2-5 | Фільтрація задач (`all/pending/done`), перемикач чекбоксу або клік по картці → `/audit-details/:id` | `/dashboard` → `DashboardPage` (`src/app/pages/dashboard/dashboard.page.ts`) |
-| 3 | Деталі аудиту (Результат) | `03_High_Fidelity_and_References` (`node-id=2-5`, екран `Audit Details`) — https://www.figma.com/design/3AUGqyRZyqYYLHRDybE7gc?node-id=2-5 | Перемикач нагадування, закриття інциденту, `ion-back-button` → `/dashboard` | `/audit-details/:id` → `AuditDetailsPage` (`src/app/pages/audit-details/audit-details.page.ts`) |
-
-## 7. Передавання дизайн-контексту (Figma MCP) та залишкові розбіжності
-- **Перевірка Figma MCP:** доступ до файлу `3AUGqyRZyqYYLHRDybE7gc` підтверджено в режимі читання (`get_metadata` та `whoami` для власника файлу); для перегляду викладачем у Figma потрібно увімкнути `Anyone with the link → can view`.
-- **Залишкові розбіжності з макетами Figma:**
-  1. У веб-перегляді Ionic (`mode: 'md'`) заголовки та чекбокси мають нативний стиль Material Design (замість iOS-рамок у Figma), що зумовлено стандартною платформенною стилізацією Ionic у браузері.
-  2. На `LoginPage` поля за замовчуванням заповнені тестовими значеннями для демонстрації (у Figma показані placeholder-підказки), щоб полегшити перевірку сценарію без реального бекенду.
-  3. Світла та темна теми підключені через `@media (prefers-color-scheme: dark)` у `src/theme/variables.scss`; окремий ручний перемикач теми в UI винесений за межі поточного сценарію.
+## Captured Browser Evidence (`393x852`, 0 Console Errors)
+- `docs/screenshots/app_01_login.png` — Login Light default
+- `docs/screenshots/app_01_login_error.png` — Validation error state (`< 6` chars)
+- `docs/screenshots/app_02_dashboard_light.png` — Dashboard Light (`94 / 100`)
+- `docs/screenshots/app_03_dashboard_dark.png` — Dashboard Dark (`body.cg-dark-theme`)
+- `docs/screenshots/app_04_audit_details.png` — Audit Details CVSS 5.4 warning + 4 steps
+- `docs/screenshots/app_04b_audit_resolved.png` — Audit Details confirmed SAFE state
+- `docs/screenshots/app_05_dashboard_empty_state.png` — Dashboard `100 / 100` & `Увага (0)` Empty State
+- `docs/screenshots/app_06_profile_2fa.png` — Student Profile, 2FA toggles & weekly chart (`Пн–Нд`)
