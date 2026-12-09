@@ -5,10 +5,10 @@
 - **GitHub Repository:** https://github.com/kb252dnye-droid/cyberguard-tracker-app
 - **Figma Design File:** https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker
 - **Figma Node Deep Links:**
-  - `01_Low_Fi_Wireframes`: `?node-id=0-1`
-  - `02_UI_Kit_and_Design_System`: `?node-id=1-283` (Master Board `2-2`)
-  - `03_High_Fidelity`: `?node-id=1-284` (`HiFi_01..HiFi_05`: `4-162`, `4-209`, `4-309`, `4-382`, `4-468`)
-  - `04_UI_References`: `?node-id=1-285` (`UI_Reference_Card_1..3`: `3-415`, `3-422`, `3-429`)
+  - `01_Low_Fi_Wireframes`: https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=0-1&m=dev
+  - `02_UI_Kit_and_Design_System` (`2:2`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=2-2&m=dev
+  - `03_High_Fidelity` (`1:284`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=1-284&m=dev (`HiFi_01` `4-162`, `HiFi_02` `4-209`, `HiFi_03` `4-309`, `HiFi_04` `4-382`, `HiFi_05` `4-468`)
+  - `04_UI_References` (`1:285`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=1-285&m=dev
 
 ---
 

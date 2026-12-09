@@ -4,21 +4,36 @@ This document is the single source of truth linking the **CyberGuard Tracker** F
 
 ---
 
-## 1. Overview & Figma References
-- **Figma File:** [CyberGuard-Tracker (`FgM38sqf0Uwl0vYhtySdK0`)](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker)
-- **Design Aesthetic:** Clean high-contrast cybersecurity dashboard built on crisp slate neutrals (`#f8fafc` / `#ffffff` Light, `#0f172a` / `#1e293b` Dark) paired with confident Trust Blue (`#2563eb` / `#3b82f6`) and semantic status feedback (`#10b981`, `#f59e0b`, `#ef4444`).
+## 1. Overview & Figma Source Frame Links
 
-| Page / Screen | Figma Node ID | App Route / Purpose |
+**CyberGuard Tracker** is a mobile-first cybersecurity hygiene & 2FA audit app built with **Ionic 8 (`@ionic/angular`)** and **Angular 18 Standalone**. Visual language: clean high-contrast slate neutrals (`#f8fafc` / `#ffffff` Light, `#0f172a` / `#1e293b` Dark) paired with Trust Blue (`#2563eb` / `#3b82f6`) and semantic status tokens (`#10b981`, `#f59e0b`, `#ef4444`).
+
+### Figma Source & Frame Links (MCP `node-id`)
+- **Figma Project:** [CyberGuard Tracker Design File (`FgM38sqf0Uwl0vYhtySdK0`)](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?m=dev)
+- **Pages & Key Frames (`?node-id=` for Figma MCP `get_design_context` / `use_figma`):**
+  - `01_Low_Fi_Wireframes` (`0:1`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=0-1&m=dev
+  - `02_UI_Kit_and_Design_System` (`1:283` / Master Board `2:2`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=2-2&m=dev
+  - `03_High_Fidelity` (`1:284`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=1-284&m=dev
+  - `HiFi_01_Auth_Login` (`/login`, `4:162`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-162&m=dev
+  - `HiFi_02_Dashboard` (`/dashboard` Light, `4:209`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-209&m=dev
+  - `HiFi_03_Audit_Details` (`/audit-details/:id`, `4:309`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-309&m=dev
+  - `HiFi_04_Profile_and_2FA` (`/student-card` & `/settings-2fa`, `4:382`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-382&m=dev
+  - `HiFi_05_Dashboard_Dark` (`/dashboard` Dark, `4:468`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-468&m=dev
+  - `04_UI_References` (`1:285`): https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=1-285&m=dev
+
+*(Screen details, user flows, `// MOCK DATA` policy, screenshots in `docs/screenshots/`, and acceptance criteria live in [docs/first-screens.md](docs/first-screens.md).)*
+
+| Page / Frame | Figma `node-id` & Direct Link | Inventory / App Route |
 |---|---|---|
-| `01_Low_Fi_Wireframes` | `0:1` | Low-fidelity wireframes, User Flow banner, transition arrows, screen specs (Lab 2) |
-| `02_UI_Kit_and_Design_System` | `1:283` (`2:2`) | `73` Local Variables (`Primitives`, `Theme_Light`, `Theme_Dark`), `8` Inter Text Styles, `45` Standalone Components (`11` Lucide icons + `34` UI objects) |
-| `03_High_Fidelity` | `1:284` | Interactive High-Fidelity Prototype (`25` prototype reactions + flow start point) |
-| `HiFi_01_Auth_Login` | `4:162` | `/login` — Corporate email, password validation, TOTP, Passkey demo |
-| `HiFi_02_Dashboard` | `4:209` | `/dashboard` (Light) — Security score hero card, `FilterChip` group, `SecurityCheckCard` list |
-| `HiFi_03_Audit_Details` | `4:309` | `/audit-details/:id` — CVSS 5.4 warning banner, 4-step checklist, toggle & key rotation |
-| `HiFi_04_Profile_and_2FA` | `4:382` | `/student-card` & `/settings-2fa` — Student profile, hardware 2FA status, 7-day chart (`Пн–Нд`) |
-| `HiFi_05_Dashboard_Dark` | `4:468` | `/dashboard` (`body.cg-dark-theme`) — Dark Mode parity |
-| `04_UI_References` | `1:285` | Annotated UI inspiration cards (`3:415`, `3:422`, `3:429`) with course login screenshots |
+| `01_Low_Fi_Wireframes` | [`0:1`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=0-1&m=dev) | Low-fidelity wireframes, User Flow banner, transition arrows, screen specs (Lab 2) |
+| `02_UI_Kit_and_Design_System` | [`1:283` / `2:2`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=2-2&m=dev) | `73` Local Variables (`Primitives`, `Theme_Light`, `Theme_Dark`), `8` Inter Text Styles, `45` Standalone Components (`11` Lucide icons + `34` UI objects) |
+| `03_High_Fidelity` | [`1:284`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=1-284&m=dev) | Interactive High-Fidelity Prototype (`106` Component Instances, `25` prototype reactions, start point `4:162`) |
+| `HiFi_01_Auth_Login` | [`4:162`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-162&m=dev) | `/login` — Corporate email, password validation, TOTP, Passkey demo |
+| `HiFi_02_Dashboard` | [`4:209`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-209&m=dev) | `/dashboard` (Light) — Security score hero card, `FilterChip` group, `SecurityCheckCard` list |
+| `HiFi_03_Audit_Details` | [`4:309`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-309&m=dev) | `/audit-details/:id` — CVSS 5.4 warning banner, 4-step checklist, toggle & key rotation |
+| `HiFi_04_Profile_and_2FA` | [`4:382`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-382&m=dev) | `/student-card` & `/settings-2fa` — Student profile, hardware 2FA status, 7-day chart (`Пн–Нд`) |
+| `HiFi_05_Dashboard_Dark` | [`4:468`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-468&m=dev) | `/dashboard` (`body.cg-dark-theme`) — Dark Mode parity |
+| `04_UI_References` | [`1:285`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=1-285&m=dev) | Annotated UI inspiration cards ([`3:415`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=3-415&m=dev), [`3:422`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=3-422&m=dev), [`3:429`](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=3-429&m=dev)) |
 
 ---
 

@@ -8,13 +8,13 @@
 
 ## 1. Screen-to-Figma Frame Alignment Table
 
-| App Route | Page / Shared Component | Figma Node (`03_High_Fidelity`) | Theme Support | Evidence Screenshot |
+| App Route | Page / Shared Component | Figma Node (`03_High_Fidelity`) | Theme Support | Evidence Screenshots |
 |---|---|---|---|---|
-| `/login` | `LoginPage` (`src/app/pages/login/`) | `HiFi_01_Auth_Login` (`4:162`) | Light / Dark via service | `docs/screenshots/app_01_login.png`, `app_01_login_error.png` |
-| `/dashboard` | `DashboardPage` (`src/app/pages/dashboard/`) | `HiFi_02_Dashboard` (`4:209`) | Light (`:root`) | `docs/screenshots/app_02_dashboard_light.png` |
-| `/dashboard` | `DashboardPage` (`src/app/pages/dashboard/`) | `HiFi_05_Dashboard_Dark` (`4:468`) | Dark (`body.cg-dark-theme`) | `docs/screenshots/app_03_dashboard_dark.png`, `app_05_dashboard_empty_state.png` |
-| `/audit-details/:id` | `AuditDetailsPage` (`src/app/pages/audit-details/`) | `HiFi_03_Audit_Details` (`4:309`) | Light / Dark | `docs/screenshots/app_04_audit_details.png`, `app_04b_audit_resolved.png` |
-| `/student-card`, `/settings-2fa` | `StudentCardPage` + `BottomNavComponent` | `HiFi_04_Profile_and_2FA` (`4:382`) | Light / Dark | `docs/screenshots/app_06_profile_2fa.png` |
+| `/login` | `LoginPage` (`src/app/pages/login/`) | [`HiFi_01_Auth_Login` (`4:162`)](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-162&m=dev) | Light / Dark via service | `docs/screenshots/figma_01_login.png`, `app_01_login.png`, `app_01_login_error.png` |
+| `/dashboard` | `DashboardPage` (`src/app/pages/dashboard/`) | [`HiFi_02_Dashboard` (`4:209`)](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-209&m=dev) | Light (`:root`) | `docs/screenshots/figma_02_dashboard_light.png`, `app_02_dashboard_light.png` |
+| `/dashboard` | `DashboardPage` (`src/app/pages/dashboard/`) | [`HiFi_05_Dashboard_Dark` (`4:468`)](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-468&m=dev) | Dark (`body.cg-dark-theme`) | `docs/screenshots/figma_05_dashboard_dark.png`, `app_03_dashboard_dark.png`, `app_05_dashboard_empty_state.png` |
+| `/audit-details/:id` | `AuditDetailsPage` (`src/app/pages/audit-details/`) | [`HiFi_03_Audit_Details` (`4:309`)](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-309&m=dev) | Light / Dark | `docs/screenshots/figma_03_audit_details.png`, `app_04_audit_details.png`, `app_04b_audit_resolved.png` |
+| `/student-card`, `/settings-2fa` | `StudentCardPage` + `BottomNavComponent` | [`HiFi_04_Profile_and_2FA` (`4:382`)](https://www.figma.com/design/FgM38sqf0Uwl0vYhtySdK0/CyberGuard-Tracker?node-id=4-382&m=dev) | Light / Dark | `docs/screenshots/figma_04_profile_2fa.png`, `app_06_profile_2fa.png` |
 
 ---
 
